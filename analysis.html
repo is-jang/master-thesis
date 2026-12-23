@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en-title="Amplitude Filter-Based Data Augmentation and Self-Supervised Learning with Synthetic Data for Out-of-Distribution Generalization in WiFi Sensing">WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습</title>
+  <meta name="description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:title" content="WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습">
+  <meta property="og:description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="analysis">
+  <a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" data-route="index"><img src="assets/mark.svg" width="37" height="35" alt="">WiFi Sensing</a>
+      <nav id="nav" aria-label="본문 목차" data-en-aria="Contents">
+        <a class="route" data-route="index" href="index.html"><span data-en="Overview">연구 동기</span></a>
+        <a class="route" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a>
+        <a class="route" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a>
+        <a class="route" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a>
+        <a class="route" aria-current="page" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a>
+        <a class="route" data-route="conclusion" href="conclusion.html"><span data-en="Conclusion">결론</span></a>
+        <a class="route" data-route="references" href="references.html"><span data-en="References">참고문헌</span></a>
+      </nav>
+      <div class="language" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <button lang="ko" data-locale="ko" aria-pressed="true" aria-label="한국어">KO</button>
+        <span>/</span><button lang="en" data-locale="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+<main id="main" class="wrap">
+<section class="chapter" id="analysis">
+      <div class="chapter-heading">
+        <div class="heading"><span class="num">04</span><h1 class="page-title" data-en="Further analysis">추가 분석</h1></div>
+        <ol class="local-index"><li><a href="#backbones"><span class="index-number">4.5</span><span data-en="Backbone comparison">백본별 성능 분석</span></a></li><li><a href="#ablation"><span class="index-number">4.6</span><span data-en="Ablation study">제거 연구</span></a></li><li><a href="#sensitivity"><span class="index-number">4.7</span><span data-en="Hyperparameter sensitivity">하이퍼파라미터 민감도 분석</span></a></li></ol>
+      </div>
+      <div class="body">
+        <article id="backbones">
+          <h3><span class="section-no">4.5</span> <span data-en="Backbone comparison">백본별 성능 분석</span></h3>
+          <p data-en="We compared CSI-FilterAugment without pretraining across seven backbones for activity recognition. All seven improved accuracy and F1 over their respective baselines on each of the three held-out splits. Both metrics declined on the standard test split.">인간 활동 인식에서 사전학습 없이 CSI-FilterAugment의 효과를 일곱 백본에 걸쳐 비교했습니다. 모든 백본에서 교차 장비, 교차 환경, 교차 사용자 분할의 정확도와 F1이 베이스라인보다 높았습니다. 학습과 수집 조건이 같은 평가 분할에서는 두 지표가 모두 낮아졌습니다.</p>
+          <figure id="table-4-6" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.6.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.6 백본별 성능 결과 확대" data-en-aria="Enlarge Table 4.6 Results by backbone">
+              <img loading="lazy" src="assets/tables/4.6.svg" width="2712" height="2268" alt="표 4.6 백본별 성능 결과" data-en-alt="Table 4.6 Results by backbone">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.6.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+        </article>
+<article id="ablation">
+          <h3><span class="section-no">4.6</span> <span data-en="Ablation study">제거 연구</span></h3>
+          <p data-en="We varied the gain schedule and pretraining data for activity recognition with ResNet18. Without pretraining, cross-environment F1 was 33.61% when sampling new gains at every time step and 37.95% when holding each gain fixed for five seconds.">ResNet18의 인간 활동 인식 실험에서 이득을 적용하는 방식과 사전학습 데이터를 바꿔 비교했습니다. 사전학습 없이 매 시점마다 이득을 새로 뽑으면 교차 환경 F1은 33.61%였습니다. 같은 부반송파의 이득을 5초 동안 일정하게 유지했을 때는 37.95%였습니다.</p>
+          <figure id="table-4-7" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.7.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.7 제거 연구 성능 결과 확대" data-en-aria="Enlarge Table 4.7 Ablation study">
+              <img loading="lazy" src="assets/tables/4.7.svg" width="2712" height="912" alt="표 4.7 제거 연구 성능 결과" data-en-alt="Table 4.7 Ablation study">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.7.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <p data-en="With CSI-FilterAugment, cross-environment F1 reached 38.54% after pretraining on measured CSI from CSI-Bench and 46.15% after pretraining on synthetic CSI from Sionna RT. Among the conditions in Table 4.7, the latter achieved the highest accuracy and F1 on all three held-out splits.">CSI-FilterAugment를 그대로 두고 사전학습 데이터를 바꾸면 교차 환경 F1은 CSI-Bench 실측 CSI에서 38.54%, Sionna RT 합성 CSI에서 46.15%였습니다. 표 4.7의 조건 중 합성 CSI 사전학습과 CSI-FilterAugment를 함께 썼을 때 세 교차 분할의 정확도와 F1이 모두 가장 높았습니다.</p>
+        </article>
+<article id="sensitivity">
+          <h3><span class="section-no">4.7</span> <span data-en="Hyperparameter sensitivity">하이퍼파라미터 민감도 분석</span></h3>
+          <p data-en="We compared two fixed interpolation intervals with counts sampled from three to five or from six to eight. As the number of intervals increased, standard test accuracy and F1 declined, while both metrics generally increased on the held-out splits.">선형 보간 구간 수 K를 2로 고정한 조건, 3~5개 중에서 뽑은 조건, 6~8개 중에서 뽑은 조건을 비교했습니다. 구간 수가 늘면서 평가 분할의 정확도와 F1은 낮아졌고, 분포 외 분할에서는 두 지표가 대체로 높아졌습니다.</p>
+          <figure id="table-4-8" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.8.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.8 선형 보간 구간 수 K에 따른 성능 결과 확대" data-en-aria="Enlarge Table 4.8 Results by number of linear interpolation intervals K">
+              <img loading="lazy" src="assets/tables/4.8.svg" width="2712" height="2052" alt="표 4.8 선형 보간 구간 수 K에 따른 성능 결과" data-en-alt="Table 4.8 Results by number of linear interpolation intervals K">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.8.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <p data-en="The best interval count depended on the backbone and split. For example, cross-device F1 for ResNet18 was 38.49%, 39.68% and 37.95%, respectively, peaking at three to five intervals.">가장 좋은 구간 수는 백본과 분할에 따라 달랐습니다. 예를 들어 ResNet18의 교차 장비 F1은 세 조건에서 각각 38.49%, 39.68%, 37.95%로, 3~5개 구간을 사용했을 때 가장 높았습니다.</p>
+        </article>
+      </div>
+    </section>
+    <div class="pager"><a class="route back" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a><span class="counter">05 / 07</span><a class="route forward" data-route="conclusion" href="conclusion.html"><span data-en="Conclusion">결론</span></a></div>
+  </main>
+  <footer class="wrap">
+    <span>Insung Jang &nbsp; / &nbsp; Pusan National University</span>
+    <a href="#top"><span data-en="Back to top">맨 위로</span><svg><use href="#i-arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h3 id="viewer-title"></h3>
+      <button class="circle" data-close aria-label="닫기" data-en-aria="Close" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+    <div class="viewer-controls">
+      <button class="circle" id="minus" aria-label="축소" data-en-aria="Zoom out">−</button>
+      <button id="fit" data-en="Fit">화면 맞춤</button>
+      <button class="circle" id="plus" aria-label="확대" data-en-aria="Zoom in">+</button>
+    </div>
+  </dialog>
+</body>
+</html>

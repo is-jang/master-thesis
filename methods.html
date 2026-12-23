@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en-title="Amplitude Filter-Based Data Augmentation and Self-Supervised Learning with Synthetic Data for Out-of-Distribution Generalization in WiFi Sensing">WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습</title>
+  <meta name="description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:title" content="WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습">
+  <meta property="og:description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="methods">
+  <a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" data-route="index"><img src="assets/mark.svg" width="37" height="35" alt="">WiFi Sensing</a>
+      <nav id="nav" aria-label="본문 목차" data-en-aria="Contents">
+        <a class="route" data-route="index" href="index.html"><span data-en="Overview">연구 동기</span></a>
+        <a class="route" aria-current="page" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a>
+        <a class="route" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a>
+        <a class="route" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a>
+        <a class="route" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a>
+        <a class="route" data-route="conclusion" href="conclusion.html"><span data-en="Conclusion">결론</span></a>
+        <a class="route" data-route="references" href="references.html"><span data-en="References">참고문헌</span></a>
+      </nav>
+      <div class="language" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <button lang="ko" data-locale="ko" aria-pressed="true" aria-label="한국어">KO</button>
+        <span>/</span><button lang="en" data-locale="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+<main id="main" class="wrap">
+<section id="methods" class="chapter">
+      <div class="chapter-heading">
+        <div class="heading"><span class="num">03</span><h1 class="page-title" data-en="Methods">제안하는 기법</h1></div>
+      </div>
+      <div class="body">
+        <article>
+          <h3 data-en="Channel state information for WiFi sensing">WiFi 센싱에 사용되는 채널 상태 정보</h3>
+          <p data-en="Signals arriving along different paths can reinforce or cancel one another at different frequencies. CSI describes the amplitude and phase response of each subcarrier. We used the amplitude of each subcarrier over time as the model input.">실내에서 여러 경로를 거쳐 도달한 전파는 주파수에 따라 서로 보강되거나 상쇄됩니다. CSI는 이 과정에서 각 부반송파의 진폭과 위상이 어떻게 달라지는지 나타냅니다. 이 연구에서는 부반송파별 진폭을 시간 순서로 배열해 모델에 입력했습니다.</p>
+        </article>
+        <article>
+          <h3 data-en="Amplitude filter-based data augmentation">진폭 필터 기반 데이터 증강</h3>
+          <p data-en="The room and the radios can affect neighboring subcarriers in similar ways. CSI-FilterAugment divides the subcarrier axis into three to five intervals, samples gains from −6 to +6 dB at their boundaries and interpolates linearly within each interval.">공간의 구조와 송수신 장비가 달라지면 인접한 여러 부반송파에서 진폭이 함께 달라질 수 있습니다. CSI-FilterAugment는 부반송파 축을 3~5개 구간으로 나누고, 각 경계에서 −6~+6 dB 사이의 이득을 무작위로 뽑아 구간별로 선형 보간합니다.</p>
+          <figure id="figure-3-2" class="original">
+            <a class="paper-view" href="assets/figures/csi-filteraugment.svg" data-zoom aria-haspopup="dialog" aria-label="그림 3.2 CSI-FilterAugment 증강 기법을 적용한 예시 확대" data-en-aria="Enlarge Fig. 3.2 Example of CSI-FilterAugment">
+              <img loading="lazy" src="assets/figures/csi-filteraugment.svg" width="2240" height="1123" alt="그림 3.2 CSI-FilterAugment 증강 기법을 적용한 예시" data-en-alt="Fig. 3.2 Example of CSI-FilterAugment">
+            </a>
+            <figcaption>
+              <span class="paper-caption"><b data-en="Fig. 3.2">그림 3.2</b> <span data-en="Example of CSI-FilterAugment">CSI-FilterAugment 증강 기법을 적용한 예시</span></span>
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/csi-filteraugment.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <p data-en="Each subcarrier receives a fixed positive multiplier throughout the sample. In Fig. 3.2, relative amplitudes across subcarriers change while the timing of rises and falls within each subcarrier is preserved.">같은 부반송파에는 모든 시점에 동일한 양의 배율을 곱합니다. 그림 3.2에서 원본과 증강 표본을 비교하면 부반송파 간 상대 진폭은 달라져도 각 부반송파의 진폭이 오르내리는 시점은 유지됩니다.</p>
+        </article>
+        <article>
+          <h3 data-en="Generating synthetic CSI with a simulator">시뮬레이터를 이용한 합성 데이터 획득</h3>
+          <p data-en="We simulated 1,112 indoor scenes in Sionna RT, varying room dimensions, wall materials and object trajectories. Three receivers with three antennas each yielded nine links per scene and 10,008 single-link samples in total.">Sionna RT에서 방 크기, 벽 재질, 물체의 이동 경로를 바꾸며 실내 장면 1,112개를 시뮬레이션했습니다. 수신기 3대에 각각 안테나 3개를 두고 장면마다 9개 링크의 신호를 따로 기록해 단일 링크 표본 10,008개를 얻었습니다.</p>
+          <figure id="figure-3-3" class="original">
+            <a class="paper-view" href="assets/figures/rt.svg" data-zoom aria-haspopup="dialog" aria-label="그림 3.3 Sionna RT 렌더링 장면과 획득한 합성 CSI 확대" data-en-aria="Enlarge Fig. 3.3 Sionna RT scenes and the resulting synthetic CSI">
+              <img loading="lazy" src="assets/figures/rt.svg" width="2240" height="1633" alt="그림 3.3 Sionna RT 렌더링 장면과 획득한 합성 CSI" data-en-alt="Fig. 3.3 Sionna RT scenes and the resulting synthetic CSI">
+            </a>
+            <figcaption>
+              <span class="paper-caption"><b data-en="Fig. 3.3">그림 3.3</b> <span data-en="Sionna RT scenes and the resulting synthetic CSI">Sionna RT 렌더링 장면과 획득한 합성 CSI</span></span>
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/rt.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <details><summary><span class="paper-caption"><b data-en="Table 3.1">표 3.1</b> <span data-en="Synthetic CSI generation settings in Sionna RT">Sionna RT 기반 합성 CSI 생성 설정</span></span></summary>
+            <figure id="table-3-1" class="original paper-table">
+            <a class="paper-view" href="assets/tables/3.1.svg" data-zoom aria-haspopup="dialog" aria-label="표 3.1 Sionna RT 기반 합성 CSI 생성 설정 확대" data-en-aria="Enlarge Table 3.1 Synthetic CSI generation settings in Sionna RT">
+              <img loading="lazy" src="assets/tables/3.1.svg" width="2406" height="2544" alt="표 3.1 Sionna RT 기반 합성 CSI 생성 설정" data-en-alt="Table 3.1 Synthetic CSI generation settings in Sionna RT">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/3.1.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+          <h4><span data-en="Self-supervised learning and transfer to sensing tasks">자기지도 학습 및 센싱 태스크로의 전이</span></h4>
+          <p data-en="The simulations provide no human activity labels. We generated two views of a sample with CSI-FilterAugment and used BYOL to predict the representation of one view from the other. We then attached a task-specific classifier to the pretrained encoder and fine-tuned the entire model on labeled, measured CSI.">합성 CSI에는 사람의 활동을 나타내는 정답 레이블이 없습니다. 한 표본에서 CSI-FilterAugment로 두 개의 뷰를 만들고, 한 뷰에서 다른 뷰의 표현을 예측하도록 BYOL로 인코더를 사전학습했습니다. 이후 과제별 분류기를 연결하고 레이블이 있는 실측 CSI로 전체 모델을 미세 조정했습니다.</p>
+          <figure id="figure-3-4" class="original">
+            <a class="paper-view" href="assets/figures/byol.svg" data-zoom aria-haspopup="dialog" aria-label="그림 3.4 합성 CSI를 이용한 자기지도 학습 확대" data-en-aria="Enlarge Fig. 3.4 Self-supervised learning with synthetic CSI">
+              <img loading="lazy" src="assets/figures/byol.svg" width="2240" height="846" alt="그림 3.4 합성 CSI를 이용한 자기지도 학습" data-en-alt="Fig. 3.4 Self-supervised learning with synthetic CSI">
+            </a>
+            <figcaption>
+              <span class="paper-caption"><b data-en="Fig. 3.4">그림 3.4</b> <span data-en="Self-supervised learning with synthetic CSI">합성 CSI를 이용한 자기지도 학습</span></span>
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/byol.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+    <div class="pager"><a class="route back" data-route="index" href="index.html"><span data-en="Overview">연구 동기</span></a><span class="counter">02 / 07</span><a class="route forward" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a></div>
+  </main>
+  <footer class="wrap">
+    <span>Insung Jang &nbsp; / &nbsp; Pusan National University</span>
+    <a href="#top"><span data-en="Back to top">맨 위로</span><svg><use href="#i-arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h3 id="viewer-title"></h3>
+      <button class="circle" data-close aria-label="닫기" data-en-aria="Close" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+    <div class="viewer-controls">
+      <button class="circle" id="minus" aria-label="축소" data-en-aria="Zoom out">−</button>
+      <button id="fit" data-en="Fit">화면 맞춤</button>
+      <button class="circle" id="plus" aria-label="확대" data-en-aria="Zoom in">+</button>
+    </div>
+  </dialog>
+</body>
+</html>

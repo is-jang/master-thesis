@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en-title="Amplitude Filter-Based Data Augmentation and Self-Supervised Learning with Synthetic Data for Out-of-Distribution Generalization in WiFi Sensing">WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습</title>
+  <meta name="description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:title" content="WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습">
+  <meta property="og:description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="index">
+  <a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" data-route="index"><img src="assets/mark.svg" width="37" height="35" alt="">WiFi Sensing</a>
+      <nav id="nav" aria-label="본문 목차" data-en-aria="Contents">
+        <a class="route" aria-current="page" data-route="index" href="index.html"><span data-en="Overview">연구 동기</span></a>
+        <a class="route" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a>
+        <a class="route" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a>
+        <a class="route" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a>
+        <a class="route" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a>
+        <a class="route" data-route="conclusion" href="conclusion.html"><span data-en="Conclusion">결론</span></a>
+        <a class="route" data-route="references" href="references.html"><span data-en="References">참고문헌</span></a>
+      </nav>
+      <div class="language" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <button lang="ko" data-locale="ko" aria-pressed="true" aria-label="한국어">KO</button>
+        <span>/</span><button lang="en" data-locale="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+<main id="main" class="wrap">
+    <div class="hero">
+      <div class="intro">
+        <p class="edition"><span data-en="Master’s thesis">석사학위논문</span><span class="slash">/</span><time datetime="2027-02">2027. 02</time></p>
+        <h1 data-en="Amplitude Filter-Based Data Augmentation and Self-Supervised Learning with Synthetic Data for Out-of-Distribution Generalization in WiFi Sensing"><span>WiFi 센싱의 분포 외 일반화를 위한</span> <span>진폭 필터 기반 데이터 증강 및</span> <span>합성 데이터 자기 지도 학습</span></h1>
+        <p class="byline"><strong data-en="Insung Jang">장인성</strong><span data-en="Pusan National University">부산대학교 정보융합공학과</span></p>
+        <a class="thesis-link" href="assets/thesis.pdf" download="Jang-WiFi-Sensing.pdf"><svg aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download thesis PDF">논문 PDF 다운로드</span></a>
+      </div>
+      <figure id="figure-3-1" class="original hero-art">
+          <a class="paper-view" href="assets/figures/overview.svg" data-zoom aria-haspopup="dialog" aria-label="그림 3.1 제안하는 기법들의 동작 개요 확대" data-en-aria="Enlarge Fig. 3.1 Overview of the proposed methods">
+            <img fetchpriority="high" src="assets/figures/overview.svg" width="2240" height="885" alt="그림 3.1 제안하는 기법들의 동작 개요" data-en-alt="Fig. 3.1 Overview of the proposed methods">
+          </a>
+          <figcaption>
+            <span class="paper-caption"><b data-en="Fig. 3.1">그림 3.1</b> <span data-en="Overview of the proposed methods">제안하는 기법들의 동작 개요</span></span>
+            <span class="paper-tools">
+              <a class="link enlarge" href="assets/figures/overview.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+            </span>
+          </figcaption>
+        </figure>
+    </div>
+
+<section id="overview" class="chapter">
+      <div class="chapter-heading">
+        <div class="heading"><span class="num">01</span><h2 data-en="Motivation">연구 동기</h2></div>
+      </div>
+      <div class="body">
+        <p class="lead" data-en="The same movement can produce different WiFi signals in different rooms.">같은 동작이라도 장소가 바뀌면 WiFi 신호는 다르게 나타납니다.</p>
+        <p data-en="WiFi sensing uses changes in channel state information (CSI) to recognize human activities without cameras or wearable sensors. CSI also reflects the layout of a room, the radio hardware and the person. Changes in these conditions can make a familiar activity difficult to recognize.">WiFi 센싱은 영상 촬영이나 센서 착용 없이 채널 상태 정보(CSI)의 변화를 통해 사람의 활동을 인식합니다. CSI에는 사람의 움직임과 함께 실내 구조, 송수신 장비의 특성, 사용자의 신체적 특성도 반영됩니다. 수집 조건이 달라지면 모델이 학습한 동작도 구별하기 어려워집니다.</p>
+        <p data-en="The goal is to generalize to devices, environments and users unseen during training. We augmented measured CSI amplitudes and pretrained an encoder on synthetic CSI generated in simulation.">이 연구는 학습에 포함되지 않은 장비, 환경, 사용자에 대해서도 인식 성능을 유지하는 분포 외 일반화를 다룹니다. 이를 위해 실측 CSI의 진폭을 변형하는 데이터 증강과 시뮬레이션으로 얻은 합성 CSI를 이용한 자기지도 사전학습을 함께 연구했습니다.</p>
+      </div>
+    </section><section id="related" class="chapter">
+      <div class="chapter-heading">
+        <div class="heading"><span class="num">02</span><h2 data-en="Related Work">관련 연구</h2></div>
+      </div>
+      <div class="body">
+        <article>
+          <h3 data-en="Data-centric approaches in WiFi sensing">WiFi 센싱의 데이터 중심 접근법</h3>
+          <p data-en="Strohmayer and Kampel augmented CSI amplitudes with circular time shifts, cropping and resizing, amplitude changes and contrast changes. RFBoost varied frequency, time and motion components in CSI spectrograms. WiFi-JEPA used synthetic CSI for self-supervised pretraining in 3D human pose estimation.">Strohmayer 등은 CSI 진폭에 원형 시간 이동, 시간축 자르기 및 크기 복원, 진폭 변화, 대비 변화를 적용했습니다. RFBoost는 CSI에서 구한 스펙트로그램의 주파수, 시간, 움직임 성분을 변형했습니다. WiFi-JEPA는 시뮬레이션으로 생성한 CSI를 3차원 인체 자세 추정 모델의 자기지도 사전학습에 활용했습니다.</p>
+        </article>
+        <article>
+          <h3 data-en="Data-centric approaches in audio">음향 분야의 데이터 중심 접근법</h3>
+          <p data-en="Audio spectrograms and CSI amplitudes both represent signal magnitude across time and frequency. SpecAugment warps time and masks time or frequency intervals for speech recognition. FilterAugment modifies gains across frequency bands for sound event detection. We adapted this gain adjustment to WiFi subcarriers.">음향 스펙트로그램과 CSI 진폭은 모두 시간과 주파수에 따른 신호의 크기를 보여 줍니다. 음성 인식의 SpecAugment는 시간축을 변형하거나 시간과 주파수 영역의 일부를 가립니다. 소리 사건 검출의 FilterAugment는 주파수 대역마다 이득을 다르게 적용합니다. 이 연구에서는 주파수별 이득 조절을 WiFi 부반송파에 적용했습니다.</p>
+        </article>
+      </div>
+    </section>
+    <div class="pager"><span></span><span class="counter">01 / 07</span><a class="route forward" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a></div>
+  </main>
+  <footer class="wrap">
+    <span>Insung Jang &nbsp; / &nbsp; Pusan National University</span>
+    <a href="#top"><span data-en="Back to top">맨 위로</span><svg><use href="#i-arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h3 id="viewer-title"></h3>
+      <button class="circle" data-close aria-label="닫기" data-en-aria="Close" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+    <div class="viewer-controls">
+      <button class="circle" id="minus" aria-label="축소" data-en-aria="Zoom out">−</button>
+      <button id="fit" data-en="Fit">화면 맞춤</button>
+      <button class="circle" id="plus" aria-label="확대" data-en-aria="Zoom in">+</button>
+    </div>
+  </dialog>
+</body>
+</html>

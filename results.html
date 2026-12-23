@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en-title="Amplitude Filter-Based Data Augmentation and Self-Supervised Learning with Synthetic Data for Out-of-Distribution Generalization in WiFi Sensing">WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습</title>
+  <meta name="description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:title" content="WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습">
+  <meta property="og:description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="results">
+  <a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" data-route="index"><img src="assets/mark.svg" width="37" height="35" alt="">WiFi Sensing</a>
+      <nav id="nav" aria-label="본문 목차" data-en-aria="Contents">
+        <a class="route" data-route="index" href="index.html"><span data-en="Overview">연구 동기</span></a>
+        <a class="route" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a>
+        <a class="route" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a>
+        <a class="route" aria-current="page" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a>
+        <a class="route" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a>
+        <a class="route" data-route="conclusion" href="conclusion.html"><span data-en="Conclusion">결론</span></a>
+        <a class="route" data-route="references" href="references.html"><span data-en="References">참고문헌</span></a>
+      </nav>
+      <div class="language" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <button lang="ko" data-locale="ko" aria-pressed="true" aria-label="한국어">KO</button>
+        <span>/</span><button lang="en" data-locale="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+<main id="main" class="wrap">
+<section class="chapter" id="results">
+      <div class="chapter-heading">
+        <div class="heading"><span class="num">04</span><h1 class="page-title" data-en="Results">실험 결과</h1></div>
+        <ol class="local-index"><li><a href="#task-har"><span class="index-number">4.2</span><span data-en="Human activity recognition">인간 활동 인식 결과</span></a></li><li><a href="#task-hi"><span class="index-number">4.3</span><span data-en="Human identification">사용자 식별 결과</span></a></li><li><a href="#task-pr"><span class="index-number">4.4</span><span data-en="Proximity recognition">근접 인식 결과</span></a></li></ol>
+      </div>
+      <div class="body">
+        <article id="task-har">
+          <h3><span class="section-no">4.2</span> <span data-en="Human activity recognition">인간 활동 인식 결과</span></h3>
+          <p data-en="CSI-FilterAugment with synthetic CSI pretraining achieved the highest F1 on all three activity recognition splits, reaching 46.70% on unseen devices, 46.15% in unseen environments and 54.65% for unseen users. Cross-environment F1 was 34.83% at baseline and 37.95% with augmentation alone.">CSI-FilterAugment와 합성 CSI 사전학습을 함께 적용했을 때 인간 활동 인식의 F1은 교차 장비 46.70%, 교차 환경 46.15%, 교차 사용자 54.65%로 세 분할 모두에서 가장 높았습니다. 교차 환경에서 베이스라인의 F1은 34.83%, 증강만 적용한 경우는 37.95%였습니다.</p>
+          <figure id="table-4-3" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.3.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.3 인간 활동 인식에서의 분포 외 일반화 성능 결과 확대" data-en-aria="Enlarge Table 4.3 Out-of-distribution results for human activity recognition">
+              <img loading="lazy" src="assets/tables/4.3.svg" width="2712" height="1098" alt="표 4.3 인간 활동 인식에서의 분포 외 일반화 성능 결과" data-en-alt="Table 4.3 Out-of-distribution results for human activity recognition">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.3.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <p data-en="The DFS baseline achieved the highest cross-environment accuracy at 51.83%, with an F1 of 38.03%. Figure 4.4 shows that RFBoost with DFS inputs predicted walking for most samples.">교차 환경에서 정확도는 DFS 베이스라인이 51.83%로 가장 높았지만, 이때 F1은 38.03%였습니다. 그림 4.4에서 DFS를 입력으로 사용한 RFBoost의 예측은 걷기에 집중됐습니다.</p>
+          <p data-en="For seed 42 in the cross-environment split, the combined method correctly classified 298 of 860 seated breathing samples, up from 73 at baseline. More running samples were mistaken for walking, increasing from 290 to 541 out of 847. The same error rose from 291 to 472 of 878 hand-waving samples.">시드 42의 교차 환경 결과에서 좌호흡 860건 중 정답 수는 베이스라인 73건에서 두 기법을 함께 적용한 경우 298건으로 늘었습니다. 반면 걷기로 잘못 분류한 달리기는 847건 중 290건에서 541건으로, 손 흔들기는 878건 중 291건에서 472건으로 늘었습니다.</p>
+          <details><summary><span class="paper-caption"><b data-en="Fig. 4.4">그림 4.4</b> <span data-en="Confusion matrices for human activity recognition">인간 활동 인식에서의 혼동 행렬</span></span></summary>
+            <figure id="figure-4-4" class="original">
+            <a class="paper-view" href="assets/figures/har_5x4.svg" data-zoom aria-haspopup="dialog" aria-label="그림 4.4 인간 활동 인식에서의 혼동 행렬 확대" data-en-aria="Enlarge Fig. 4.4 Confusion matrices for human activity recognition">
+              <img loading="lazy" src="assets/figures/har_5x4.svg" width="2176" height="2240" alt="그림 4.4 인간 활동 인식에서의 혼동 행렬" data-en-alt="Fig. 4.4 Confusion matrices for human activity recognition">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/har_5x4.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+        </article>
+<article id="task-hi">
+          <h3><span class="section-no">4.3</span> <span data-en="Human identification">사용자 식별 결과</span></h3>
+          <p data-en="All CSI amplitude conditions reached 100% accuracy and F1 on the standard test split. The baseline performed best on unseen devices. With augmentation and pretraining, accuracy fell from 22.89% to 16.16% and F1 from 19.00% to 16.45%.">사용자 식별에서 CSI 진폭을 사용한 모든 조건은 평가 분할에서 정확도와 F1이 모두 100%였습니다. 교차 장비에서는 베이스라인이 가장 높았습니다. 두 기법을 함께 적용하면 정확도는 22.89%에서 16.16%로, F1은 19.00%에서 16.45%로 낮아졌습니다.</p>
+          <figure id="table-4-4" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.4.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.4 사용자 식별에서의 분포 외 일반화 성능 결과 확대" data-en-aria="Enlarge Table 4.4 Out-of-distribution results for human identification">
+              <img loading="lazy" src="assets/tables/4.4.svg" width="2184" height="1308" alt="표 4.4 사용자 식별에서의 분포 외 일반화 성능 결과" data-en-alt="Table 4.4 Out-of-distribution results for human identification">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.4.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <p data-en="In Fig. 4.5, correct identifications on unseen devices increased from 461 to 799 for U01 and decreased from 946 to 370 for U04 when both methods were applied.">그림 4.5에서 교차 장비의 사용자별 정답 수는 서로 다르게 변했습니다. 베이스라인과 두 기법을 함께 적용한 조건을 비교하면 U01은 461건에서 799건으로 늘었지만, U04는 946건에서 370건으로 줄었습니다.</p>
+          <details><summary><span class="paper-caption"><b data-en="Fig. 4.5">그림 4.5</b> <span data-en="Confusion matrices for human identification">사용자 식별에서의 혼동 행렬</span></span></summary>
+            <figure id="figure-4-5" class="original">
+            <a class="paper-view" href="assets/figures/hi_5x2.svg" data-zoom aria-haspopup="dialog" aria-label="그림 4.5 사용자 식별에서의 혼동 행렬 확대" data-en-aria="Enlarge Fig. 4.5 Confusion matrices for human identification">
+              <img loading="lazy" src="assets/figures/hi_5x2.svg" width="2176" height="2240" alt="그림 4.5 사용자 식별에서의 혼동 행렬" data-en-alt="Fig. 4.5 Confusion matrices for human identification">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/hi_5x2.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+        </article>
+<article id="task-pr">
+          <h3><span class="section-no">4.4</span> <span data-en="Proximity recognition">근접 인식 결과</span></h3>
+          <p data-en="For proximity recognition, the combined method achieved the highest F1 across all three splits, with 51.89% on unseen devices, 49.03% in unseen environments and 55.63% for unseen users. Methods using DFS spectrograms had higher accuracy, but their predictions concentrated on the 1.5 m class.">근접 인식에서는 두 기법을 함께 적용한 조건의 F1이 교차 장비 51.89%, 교차 환경 49.03%, 교차 사용자 55.63%로 세 분할 모두에서 가장 높았습니다. DFS 스펙트로그램을 사용한 조건은 정확도가 더 높았지만, 예측이 1.5 m에 집중됐습니다.</p>
+          <figure id="table-4-5" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.5.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.5 근접 인식에서의 분포 외 일반화 성능 결과 확대" data-en-aria="Enlarge Table 4.5 Out-of-distribution results for proximity recognition">
+              <img loading="lazy" src="assets/tables/4.5.svg" width="2712" height="1098" alt="표 4.5 근접 인식에서의 분포 외 일반화 성능 결과" data-en-alt="Table 4.5 Out-of-distribution results for proximity recognition">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.5.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <p data-en="In the cross-environment split, the combined method increased correct predictions at 2.5 m from 47 to 169 out of 801 samples. At 0.5 m, the count fell from 623 to 478 out of 922. Figure 4.6 shows how the change varied by distance.">교차 환경에서 2.5 m 표본 801건 중 정답 수는 베이스라인 47건에서 두 기법을 함께 적용한 경우 169건으로 늘었습니다. 반면 0.5 m 표본 922건 중 정답 수는 623건에서 478건으로 줄었습니다. 그림 4.6은 이처럼 거리마다 다르게 나타난 변화를 보여 줍니다.</p>
+          <details><summary><span class="paper-caption"><b data-en="Fig. 4.6">그림 4.6</b> <span data-en="Confusion matrices for proximity recognition">근접 인식에서의 혼동 행렬</span></span></summary>
+            <figure id="figure-4-6" class="original">
+            <a class="paper-view" href="assets/figures/pr_5x4.svg" data-zoom aria-haspopup="dialog" aria-label="그림 4.6 근접 인식에서의 혼동 행렬 확대" data-en-aria="Enlarge Fig. 4.6 Confusion matrices for proximity recognition">
+              <img loading="lazy" src="assets/figures/pr_5x4.svg" width="2176" height="2240" alt="그림 4.6 근접 인식에서의 혼동 행렬" data-en-alt="Fig. 4.6 Confusion matrices for proximity recognition">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/pr_5x4.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+          
+        </article>
+      </div>
+    </section>
+    <div class="pager"><a class="route back" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a><span class="counter">04 / 07</span><a class="route forward" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a></div>
+  </main>
+  <footer class="wrap">
+    <span>Insung Jang &nbsp; / &nbsp; Pusan National University</span>
+    <a href="#top"><span data-en="Back to top">맨 위로</span><svg><use href="#i-arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h3 id="viewer-title"></h3>
+      <button class="circle" data-close aria-label="닫기" data-en-aria="Close" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+    <div class="viewer-controls">
+      <button class="circle" id="minus" aria-label="축소" data-en-aria="Zoom out">−</button>
+      <button id="fit" data-en="Fit">화면 맞춤</button>
+      <button class="circle" id="plus" aria-label="확대" data-en-aria="Zoom in">+</button>
+    </div>
+  </dialog>
+</body>
+</html>

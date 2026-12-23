@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en-title="Amplitude Filter-Based Data Augmentation and Self-Supervised Learning with Synthetic Data for Out-of-Distribution Generalization in WiFi Sensing">WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습</title>
+  <meta name="description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:title" content="WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습">
+  <meta property="og:description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="conclusion">
+  <a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" data-route="index"><img src="assets/mark.svg" width="37" height="35" alt="">WiFi Sensing</a>
+      <nav id="nav" aria-label="본문 목차" data-en-aria="Contents">
+        <a class="route" data-route="index" href="index.html"><span data-en="Overview">연구 동기</span></a>
+        <a class="route" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a>
+        <a class="route" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a>
+        <a class="route" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a>
+        <a class="route" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a>
+        <a class="route" aria-current="page" data-route="conclusion" href="conclusion.html"><span data-en="Conclusion">결론</span></a>
+        <a class="route" data-route="references" href="references.html"><span data-en="References">참고문헌</span></a>
+      </nav>
+      <div class="language" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <button lang="ko" data-locale="ko" aria-pressed="true" aria-label="한국어">KO</button>
+        <span>/</span><button lang="en" data-locale="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+<main id="main" class="wrap">
+<section id="conclusion" class="chapter">
+      <div class="chapter-heading">
+        <div class="heading"><span class="num">05</span><h1 class="page-title" data-en="Conclusion">결론</h1></div>
+      </div>
+      <div class="body">
+        <article>
+          <h3 data-en="Findings">연구 결과</h3>
+          <p data-en="CSI-FilterAugment changes the relative amplitudes of subcarriers while preserving when each signal rises or falls. We used two augmented views of each simulated sample to pretrain an encoder, then fine-tuned it on measured CSI.">부반송파마다 진폭 배율을 달리하되 시간에 따른 증감은 유지했습니다. 이렇게 만든 두 개의 뷰로 합성 CSI를 자기지도 사전학습한 뒤 실측 데이터에 맞춰 모델을 미세 조정했습니다.</p>
+          <p data-en="For activity recognition in an unseen environment, F1 rose from 34.83% at baseline to 46.15% with both methods, a gain of 11.32 percentage points. The combination achieved the highest F1 across all three held-out splits for activity and proximity recognition.">인간 활동 인식의 교차 환경 F1은 베이스라인의 34.83%에서 두 기법을 함께 적용했을 때 46.15%로 11.32%p 높아졌습니다. 인간 활동 인식과 근접 인식에서는 세 분포 외 분할 모두에서 가장 높은 F1을 기록했습니다.</p>
+        </article>
+        <article>
+          <h3 data-en="Limitations and future work">한계와 향후 연구</h3>
+          <p data-en="Cross-device F1 for human identification fell from 19.00% to 16.45%. Even as cross-environment F1 improved for activity recognition, the model more often confused jumping and running with walking.">사용자 식별에서는 교차 장비 F1이 19.00%에서 16.45%로 낮아졌습니다. 인간 활동 인식에서도 교차 환경의 F1은 높아졌지만, 뛰기와 달리기를 걷기로 오분류하는 비율은 늘었습니다.</p>
+          <p data-en="Future work will examine whether signal preprocessing and domain-adversarial learning can help distinguish similar movements when recording conditions change.">후속 연구에서는 신호 전처리와 도메인 적대적 학습을 활용해 수집 조건이 달라질 때도 유사한 동작을 구별하는 방법을 연구하고자 합니다.</p>
+        </article>
+      </div>
+    </section>
+<div class="pager"><a class="route back" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a><span class="counter">06 / 07</span><a class="route forward" data-route="references" href="references.html"><span data-en="References">참고문헌</span></a></div>
+  </main>
+  <footer class="wrap">
+    <span>Insung Jang &nbsp; / &nbsp; Pusan National University</span>
+    <a href="#top"><span data-en="Back to top">맨 위로</span><svg><use href="#i-arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h3 id="viewer-title"></h3>
+      <button class="circle" data-close aria-label="닫기" data-en-aria="Close" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+    <div class="viewer-controls">
+      <button class="circle" id="minus" aria-label="축소" data-en-aria="Zoom out">−</button>
+      <button id="fit" data-en="Fit">화면 맞춤</button>
+      <button class="circle" id="plus" aria-label="확대" data-en-aria="Zoom in">+</button>
+    </div>
+  </dialog>
+</body>
+</html>

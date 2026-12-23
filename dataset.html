@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title data-en-title="Amplitude Filter-Based Data Augmentation and Self-Supervised Learning with Synthetic Data for Out-of-Distribution Generalization in WiFi Sensing">WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습</title>
+  <meta name="description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:title" content="WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습">
+  <meta property="og:description" content="장인성 · 부산대학교 석사학위논문. WiFi 센싱의 분포 외 일반화를 위한 진폭 필터 기반 데이터 증강 및 합성 데이터 자기 지도 학습.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top" data-page="dataset">
+  <a class="skip" href="#main" data-en="Skip to content">본문으로 이동</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap masthead">
+      <a class="brand" href="index.html" data-route="index"><img src="assets/mark.svg" width="37" height="35" alt="">WiFi Sensing</a>
+      <nav id="nav" aria-label="본문 목차" data-en-aria="Contents">
+        <a class="route" data-route="index" href="index.html"><span data-en="Overview">연구 동기</span></a>
+        <a class="route" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a>
+        <a class="route" aria-current="page" data-route="dataset" href="dataset.html"><span data-en="Dataset">데이터셋</span></a>
+        <a class="route" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a>
+        <a class="route" data-route="analysis" href="analysis.html"><span data-en="Analysis">추가 분석</span></a>
+        <a class="route" data-route="conclusion" href="conclusion.html"><span data-en="Conclusion">결론</span></a>
+        <a class="route" data-route="references" href="references.html"><span data-en="References">참고문헌</span></a>
+      </nav>
+      <div class="language" role="group" aria-label="언어 선택" data-en-aria="Language">
+        <svg aria-hidden="true"><use href="#i-globe"/></svg>
+        <button lang="ko" data-locale="ko" aria-pressed="true" aria-label="한국어">KO</button>
+        <span>/</span><button lang="en" data-locale="en" aria-pressed="false" aria-label="English">EN</button>
+      </div>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="메뉴" data-en-aria="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+<main id="main" class="wrap">
+<section class="chapter" id="experiment-setup">
+      <div class="chapter-heading">
+        <div class="heading"><span class="num">04</span><h1 class="page-title" data-en="Dataset and setup">데이터셋 및 설정</h1></div>
+        <ol class="local-index"><li><a href="#dataset"><span class="index-number">4.1.1</span><span data-en="Dataset">데이터셋</span></a></li><li><a href="#training"><span class="index-number">4.1.2</span><span data-en="Preprocessing and training">전처리 및 학습 설정</span></a></li></ol>
+      </div>
+      <div class="body">
+        <article id="setup">
+          <h3><span class="section-no">4.1</span> <span data-en="Experimental setup">실험 설정</span></h3>
+          <h4 id="dataset"><span class="section-no">4.1.1</span> <span data-en="Dataset">데이터셋</span></h4>
+          <p data-en="CSI-Bench covers seven WiFi sensing tasks recorded across devices and indoor environments. We studied human activity recognition, human identification and proximity recognition, the three tasks with out-of-distribution splits. Table 4.1 lists the class labels and sample counts for each split.">CSI-Bench는 여러 장비와 실내 환경에서 수집한 WiFi 신호로 일곱 가지 센싱 과제를 평가하는 데이터셋입니다. 이 중 분포 외 평가가 가능한 인간 활동 인식, 사용자 식별, 근접 인식을 사용했습니다. 표 4.1에는 각 과제의 클래스 레이블과 분할별 표본 수를 정리했습니다.</p>
+          <ul class="task-list">
+            <li>
+              <strong data-en="Human activity recognition">인간 활동 인식</strong> <span data-en="The five activities are jumping, running, seated breathing, walking and hand waving.">뛰기, 달리기, 좌호흡, 걷기, 손 흔들기의 다섯 활동을 구분합니다.</span>
+            </li>
+            <li>
+              <strong data-en="Human identification">사용자 식별</strong> <span data-en="The labels are U01 through U06 and U22. U02 appears in the cross-device split but has no training samples.">사용자 레이블은 U01~U06과 U22입니다. U02는 학습 표본이 없으며 교차 장비 분할에는 포함됩니다.</span>
+            </li>
+            <li>
+              <strong data-en="Proximity recognition">근접 인식</strong> <span data-en="The four distance classes are 0.5 m, 1.5 m, 2.5 m and 3.5 m.">거리를 0.5 m, 1.5 m, 2.5 m, 3.5 m의 네 클래스로 구분합니다.</span>
+            </li>
+          </ul>
+          <p data-en="The cross-device, cross-environment and cross-user splits each hold out a collection condition from training. We used all three splits for activity and proximity recognition. For identification, we evaluated out-of-distribution performance only on unseen devices.">학습에 포함되지 않은 장비, 장소, 사용자로 수집한 데이터를 각각 교차 장비, 교차 환경, 교차 사용자 분할에서 평가했습니다. 인간 활동 인식과 근접 인식에는 세 분할을 모두 사용했고, 사용자 식별에는 교차 장비 분할만 사용했습니다.</p>
+          <figure id="table-4-1" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.1.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.1 CSI-Bench의 세 태스크에 대한 클래스 레이블과 분할별 표본 수 확대" data-en-aria="Enlarge Table 4.1 Class labels and sample counts by split for the three CSI-Bench tasks">
+              <img loading="lazy" src="assets/tables/4.1.svg" width="2712" height="1914" alt="표 4.1 CSI-Bench의 세 태스크에 대한 클래스 레이블과 분할별 표본 수" data-en-alt="Table 4.1 Class labels and sample counts by split for the three CSI-Bench tasks">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.1.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          <p data-en="Each five-second sample contains 500 time steps recorded at 100 Hz. HealthPod records 58 amplitudes per link across four links in a 2×2 configuration, giving 232 values per time step. The other nine devices provide 56 values per time step. Figures 4.1–4.3 show examples by class and split.">각 표본은 5초 동안 100 Hz로 수집한 500개 시점의 신호입니다. HealthPod는 2×2 안테나 구성의 네 링크에서 각각 58개씩, 시점마다 진폭값 232개를 기록합니다. 나머지 아홉 장비의 진폭값은 시점마다 56개입니다. 그림 4.1~4.3에서 각 과제의 클래스와 분할에 따른 진폭 차이를 볼 수 있습니다.</p>
+          <details><summary><span class="paper-caption"><b data-en="Fig. 4.1">그림 4.1</b> <span data-en="CSI amplitude for human activity recognition">인간 활동 인식의 CSI 진폭 데이터 시각화</span></span></summary>
+            <figure id="figure-4-1" class="original">
+            <a class="paper-view" href="assets/figures/har_split_classes.svg" data-zoom aria-haspopup="dialog" aria-label="그림 4.1 인간 활동 인식의 CSI 진폭 데이터 시각화 확대" data-en-aria="Enlarge Fig. 4.1 CSI amplitude for human activity recognition">
+              <img loading="lazy" src="assets/figures/har_split_classes.svg" width="2240" height="1964" alt="그림 4.1 인간 활동 인식의 CSI 진폭 데이터 시각화" data-en-alt="Fig. 4.1 CSI amplitude for human activity recognition">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/har_split_classes.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+          <details><summary><span class="paper-caption"><b data-en="Fig. 4.2">그림 4.2</b> <span data-en="CSI amplitude for human identification">사용자 식별의 CSI 진폭 데이터 시각화</span></span></summary>
+            <figure id="figure-4-2" class="original">
+            <a class="paper-view" href="assets/figures/hi_split_classes.svg" data-zoom aria-haspopup="dialog" aria-label="그림 4.2 사용자 식별의 CSI 진폭 데이터 시각화 확대" data-en-aria="Enlarge Fig. 4.2 CSI amplitude for human identification">
+              <img loading="lazy" src="assets/figures/hi_split_classes.svg" width="1865" height="2240" alt="그림 4.2 사용자 식별의 CSI 진폭 데이터 시각화" data-en-alt="Fig. 4.2 CSI amplitude for human identification">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/hi_split_classes.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+          <details><summary><span class="paper-caption"><b data-en="Fig. 4.3">그림 4.3</b> <span data-en="CSI amplitude for proximity recognition">근접 인식의 CSI 진폭 데이터 시각화</span></span></summary>
+            <figure id="figure-4-3" class="original">
+            <a class="paper-view" href="assets/figures/pr_split_classes.svg" data-zoom aria-haspopup="dialog" aria-label="그림 4.3 근접 인식의 CSI 진폭 데이터 시각화 확대" data-en-aria="Enlarge Fig. 4.3 CSI amplitude for proximity recognition">
+              <img loading="lazy" src="assets/figures/pr_split_classes.svg" width="2240" height="1601" alt="그림 4.3 근접 인식의 CSI 진폭 데이터 시각화" data-en-alt="Fig. 4.3 CSI amplitude for proximity recognition">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/figures/pr_split_classes.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+          <h4 id="training"><span class="section-no">4.1.2</span> <span data-en="Preprocessing and training">전처리 및 학습 설정</span></h4>
+          <p data-en="For the CSI amplitude input, we applied augmentation before z-score normalization. We computed the mean and standard deviation across all time steps and subcarriers in each sample, then padded or cropped the input to 500 × 232. We used ResNet18 for the three task comparisons.">CSI 진폭에 증강을 적용한 뒤 표본마다 시간과 부반송파 전체의 평균과 표준편차를 이용해 z-score 정규화를 수행했습니다. 이어 패딩과 크롭으로 입력 크기를 500 × 232로 맞췄습니다. 세 과제의 성능 비교에는 ResNet18을 사용했습니다.</p>
+          <p data-en="Self-supervised pretraining used a single seed, 42. We ran supervised training five times per task using seeds 42–46 and selected the checkpoint with the lowest validation loss.">자기지도 사전학습은 시드 42로 한 번 수행했습니다. 각 과제의 지도 학습은 시드 42~46으로 다섯 번 반복하고 검증 손실이 가장 낮은 모델을 선택했습니다.</p>
+          <details><summary><span class="paper-caption"><b data-en="Table 4.2">표 4.2</b> <span data-en="Training settings and computing environment">학습 설정 및 실행 환경</span></span></summary>
+            <figure id="table-4-2" class="original paper-table">
+            <a class="paper-view" href="assets/tables/4.2.svg" data-zoom aria-haspopup="dialog" aria-label="표 4.2 학습 설정 및 실행 환경 확대" data-en-aria="Enlarge Table 4.2 Training settings and computing environment">
+              <img loading="lazy" src="assets/tables/4.2.svg" width="1926" height="2904" alt="표 4.2 학습 설정 및 실행 환경" data-en-alt="Table 4.2 Training settings and computing environment">
+            </a>
+            <figcaption>
+
+              <span class="paper-tools">
+                <a class="link enlarge" href="assets/tables/4.2.svg" data-zoom aria-haspopup="dialog"><svg><use href="#i-zoom"/></svg><span data-en="Enlarge">확대</span></a>
+              </span>
+            </figcaption>
+          </figure>
+          </details>
+          <p data-en="Tables 4.3–4.5 compare CSI amplitude and Doppler frequency shift (DFS) spectrogram inputs. Each cell gives the mean and sample standard deviation of accuracy or F1 across five seeds. Bold and underlined values mark the highest and second-highest means in each column. The confusion matrices in Figs. 4.4–4.6 use seed 42.">표 4.3~4.5는 CSI 진폭과 도플러 주파수 편이(DFS) 스펙트로그램을 입력으로 사용한 조건을 함께 비교합니다. 정확도와 F1은 다섯 시드의 평균과 표본 표준편차로 표시했습니다. 각 열에서 가장 높은 평균은 굵게, 두 번째로 높은 평균은 밑줄로 표시했습니다. 그림 4.4~4.6의 혼동 행렬은 시드 42의 결과입니다.</p>
+        </article>
+      </div>
+    </section>
+    <div class="pager"><a class="route back" data-route="methods" href="methods.html"><span data-en="Methods">연구 내용</span></a><span class="counter">03 / 07</span><a class="route forward" data-route="results" href="results.html"><span data-en="Results">실험 결과</span></a></div>
+  </main>
+  <footer class="wrap">
+    <span>Insung Jang &nbsp; / &nbsp; Pusan National University</span>
+    <a href="#top"><span data-en="Back to top">맨 위로</span><svg><use href="#i-arrow"/></svg></a>
+  </footer>
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <h3 id="viewer-title"></h3>
+      <button class="circle" data-close aria-label="닫기" data-en-aria="Close" autofocus><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="viewport" tabindex="0"><img id="full-image" alt=""></div>
+    <div class="viewer-controls">
+      <button class="circle" id="minus" aria-label="축소" data-en-aria="Zoom out">−</button>
+      <button id="fit" data-en="Fit">화면 맞춤</button>
+      <button class="circle" id="plus" aria-label="확대" data-en-aria="Zoom in">+</button>
+    </div>
+  </dialog>
+</body>
+</html>
